@@ -1,0 +1,376 @@
+flowMeta:
+  name: software analyst
+  description: I’m a Virtual Assistant providing reliable remote support for admin
+    tasks, research, email handling, and daily operations to help you save time and
+    stay organized.
+  avatarIcon: icon/common/emojiitem_00_18@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"textToSpeech":{"enabled":true,"vcn_cn":"x5_lingxiaotang_flow","vcn_en":""}}'
+  category: 13
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: -25.109019607843152
+      y: 521.7086666666667
+    positionAbsolute:
+      x: -25.109019607843152
+      y: 521.7086666666667
+    type: custom
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      status: ''
+      nodeMeta:
+        aliasName: 开始节点
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam: {
+        }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: 886.8833333333332
+      y: 343.91588235294114
+    positionAbsolute:
+      x: 886.8833333333332
+      y: 343.91588235294114
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        aliasName: 结束节点
+        nodeType: 基础节点
+      inputs:
+      - id: 82de2b42-a059-4c98-bffb-b6b4800fcac9
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 45d7add2-704d-466c-a8b3-3e7c5fd33f43
+              nodeId: decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+              name: class_name
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: |
+          I am a Software Analyst is responsible for bridging the gap between business needs and technical solutions. Their primary role involves analyzing business processes, gathering and documenting requirements, and collaborating with stakeholders and development teams to design efficient software solutions.
+        streamOutput: true
+        outputMode: 1
+        templateErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      updatable: false
+  - id: ifly-code::27d725cf-cdbd-43c8-ab4f-4c0916bbaaa9
+    dragging: false
+    selected: false
+    width: 362
+    height: 108
+    position:
+      x: 375.4965058902594
+      y: 600.483758795857
+    positionAbsolute:
+      x: 375.4965058902594
+      y: 600.483758795857
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Code_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 工具
+        aliasName: 代码
+      inputs:
+      - id: ed8aee13-5251-45f2-9049-f5f51867cf23
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+              name: AGENT_USER_INPUT
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: afb4524e-3c70-496e-99fa-b94852fa6687
+        name: key0
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      - id: 0708b798-d318-4423-95e3-0f2790682688
+        name: key1
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          default: ''
+      - id: 83af0fa2-6797-4bf1-91d3-3f2af38829f2
+        name: key2
+        nameErrMsg: ''
+        schema:
+          type: object
+          properties:
+          - id: 00d77354-6b50-4388-8284-be2e173b6f63
+            name: key21
+            required: true
+            type: string
+            default: ''
+          default: ''
+      nodeParam:
+        code: |-
+          def main(input):
+              ret = {
+                  "key0": input + "hello",
+                  "key1": ["hello", "world"],
+                  "key2": {"key21": "hi"}
+              }
+              return ret
+        appId: 680ab54f
+        uid: 12a51cd1-ad29-4a36-9a5b-aa751b96031c
+        codeErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/codeIcon.png
+      description: Provides code development capability for developers, currently
+        only supports Python language. Allows parameters to be passed in using defined
+        variables, and the return statement is used to output the result of the function.
+      updatable: false
+  - id: decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+    selected: false
+    width: 362
+    height: 156
+    position:
+      x: 868.3197605154965
+      y: 554.332585645952
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Decision_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 基础节点
+        aliasName: 决策
+      inputs:
+      - id: 0eb616e8-1ce1-4c5e-8331-e28909c9dccd
+        name: Query
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          value:
+            type: ref
+            content:
+              id: 0708b798-d318-4423-95e3-0f2790682688
+              nodeId: ifly-code::27d725cf-cdbd-43c8-ab4f-4c0916bbaaa9
+              name: key1
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 45d7add2-704d-466c-a8b3-3e7c5fd33f43
+        name: class_name
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        maxTokens: 2048
+        temperature: 0.5
+        topK: 4
+        auditing: default
+        domain: 4.0Ultra
+        llmId: 110
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        uid: 12a51cd1-ad29-4a36-9a5b-aa751b96031c
+        intentChains:
+        - intentType: 2
+          name: decision
+          description: description
+          id: intent-one-of::0eea7c0f-fca4-42b2-a3dc-6340c9a76a36
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        - intentType: 1
+          name: default
+          description: Default intent
+          id: intent-one-of::9311a1d7-763b-437f-9bd0-5a6a2a3c5119
+          nameErrMsg: ''
+          descriptionErrMsg: ''
+        reasonMode: 1
+        model: spark
+        useFunctionCall: true
+        serviceId: bm4
+        promptPrefix: |+
+          A Software Analyst is responsible for bridging the gap between business needs and technical solutions. Their primary role involves analyzing business processes, gathering and documenting requirements, and collaborating with stakeholders and development teams to design efficient software solutions.
+
+        patchId: '0'
+        url: wss://spark-api.xf-yun.com/v4.0/chat
+        appId: 680ab54f
+        llmIdErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/designMakeIcon.png
+      description: Determine the subsequent logic path based on input parameters and
+        the specified intents.
+      updatable: false
+  - id: ifly-code::572d5338-56bb-4302-869e-96da8b7ce5ea
+    selected: true
+    width: 362
+    height: 108
+    position:
+      x: 1129.4183221077858
+      y: 896.2856067318489
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Code_2
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 工具
+        aliasName: 代码
+      inputs:
+      - id: fca5a31d-d0a2-4516-9ad9-6c97724e795e
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 45d7add2-704d-466c-a8b3-3e7c5fd33f43
+              nodeId: decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+              name: class_name
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: f637e78f-ab42-4f2b-baf1-c120e9089207
+        name: key0
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      - id: 9e52e052-5877-4e02-a8d2-f71ad3f86451
+        name: key1
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          default: ''
+      - id: d5bc6de8-2eb8-48d4-a3b1-d55c436345f0
+        name: key2
+        nameErrMsg: ''
+        schema:
+          type: object
+          properties:
+          - id: 0a5beee1-d3b6-4901-bad9-36bae18dcd6c
+            name: key21
+            required: true
+            type: string
+            default: ''
+          default: ''
+      nodeParam:
+        code: |-
+          def main(input):
+              ret = {
+                  "key0": input + "hello",
+                  "key1": ["hello", "world"],
+                  "key2": {"key21": "hi"}
+              }
+              return ret
+        appId: 680ab54f
+        uid: 12a51cd1-ad29-4a36-9a5b-aa751b96031c
+        codeErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/codeIcon.png
+      description: Provides code development capability for developers, currently
+        only supports Python language. Allows parameters to be passed in using defined
+        variables, and the return statement is used to output the result of the function.
+      updatable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    target: ifly-code::27d725cf-cdbd-43c8-ab4f-4c0916bbaaa9
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-ifly-code::27d725cf-cdbd-43c8-ab4f-4c0916bbaaa9
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: ifly-code::27d725cf-cdbd-43c8-ab4f-4c0916bbaaa9
+    target: decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+    type: customEdge
+    id: reactflow__edge-ifly-code::27d725cf-cdbd-43c8-ab4f-4c0916bbaaa9-decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+    sourceHandle: intent-one-of::0eea7c0f-fca4-42b2-a3dc-6340c9a76a36
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1intent-one-of::0eea7c0f-fca4-42b2-a3dc-6340c9a76a36-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1
+    sourceHandle: intent-one-of::9311a1d7-763b-437f-9bd0-5a6a2a3c5119
+    target: ifly-code::572d5338-56bb-4302-869e-96da8b7ce5ea
+    type: customEdge
+    id: reactflow__edge-decision-making::d98f260c-92d6-4a50-8c05-e58924d2b6b1intent-one-of::9311a1d7-763b-437f-9bd0-5a6a2a3c5119-ifly-code::572d5338-56bb-4302-869e-96da8b7ce5ea
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: ifly-code::572d5338-56bb-4302-869e-96da8b7ce5ea
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-ifly-code::572d5338-56bb-4302-869e-96da8b7ce5ea-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
